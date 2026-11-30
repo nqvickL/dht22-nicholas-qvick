@@ -50,19 +50,25 @@ server.listen(1)
 
 while True:
     conn,addr = server.accept()
+    request = conn.recv(1024).decode()
 
     html = """
         <html>
             <body>
                 <h1>Pico W</h1>
                 <p>IP address: """ + ip + """</p>
+                <p><a href="/led/on"><button>LED on</button></a></p>
+                <p><a href="/led/off"><button>LED off</button></a></p>
             </body>
         </html>
         """
     conn.send("HTTP/1.1 200 OK\r\n")
     conn.send("Content-Type: text/html\r\n\r\n")
     conn.send(html)
-
+    if "GET /led/on" in request:
+        led.on()
+    elif "GET /led/off" in request:
+        led.off()
     conn.close()
 
 """
