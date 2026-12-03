@@ -28,7 +28,7 @@ wlan = network.WLAN(network.STA_IF)
 wlan.active(True)
 wlan.connect(SSID, PASSWORD)
 
-# Funktio LED vilkuttamiselle indikoimiseksi
+# Funktio LED vilkuttamiselle / indikoimiseksi 
 def led_blink():
     led.on()
     time.sleep(0.5)
@@ -65,6 +65,7 @@ server.listen(1)
 
 # Looppi nettisivujen pyörittämiseksi
 while True:
+    # Avaa yhteyden ja syötteen loppu käyttäjälle
     conn,addr = server.accept()
     request = conn.recv(1024).decode()
 
@@ -91,8 +92,8 @@ while True:
             # Brokerin osoite
             "iot.research.hamk.fi",
             # Katkaisee yhteyden minutin kuluttua 
-            # (ei toiminu ilman, kysy petriltä????)
-            keepalive=60
+            # löytyy simple.py __init__ määriteltynä, siksi täytyy olla mukana
+            keepalive=60 # Ilmeisesti HAMKin MQTT ei toimi keepalive=0
         )
         # Yhdistää MQTT
         client.connect()
@@ -109,9 +110,9 @@ while True:
             # Encode muuttaa arvon biteiksi
             f'{new_data[0], new_data[1]}'.encode()
         )
-        # Disconnect varmuuden vuoksi
+        # Kaikki avatut yhteydet on katkaistava
         client.disconnect()
-    # Tarkista !
+    # Sulkee yhteyden kun kaikki tieto on lähetetty loppukäyttäjälle
     conn.close()
 
 
